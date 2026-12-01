@@ -1,6 +1,6 @@
 {
 	"name": "@orgsdk/plugin-browser",
-	"version": "1.1.2",
+	"version": "1.1.3",
 	"description": "Hardened HTML\u2192PDF renderer (headless Chromium, JS disabled, all external requests blocked)",
 	"type": "module",
 	"private": true,

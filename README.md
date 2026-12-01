@@ -155,11 +155,14 @@ no network trap is hit.
 | `generatePdf` | Render full HTML to base64-encoded PDF bytes | `browser` |
 
 ```typescript
-const pdf = await generatePdf({
-  html: `<html><body><h1>Invoice #1042</h1>...</body></html>`,
+// Turn a sample invoice into a printable PDF.
+const pdf = await browser.generatePdf({
+  html: "<h1>Invoice #1042</h1><p>Consulting: $120</p>",
   options: { format: "A4", filename: "invoice-1042.pdf" },
 });
-// → { base64: "JVBERi0xLjQK...", sizeBytes: 45230, filename: "invoice-1042.pdf" }
+
+// Return the file name and size so you can check the result.
+return { filename: pdf.filename, sizeBytes: pdf.sizeBytes };
 ```
 
 See [plugin/docs/overview.md](plugin/docs/overview.md) for the full security

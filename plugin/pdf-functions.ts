@@ -87,19 +87,17 @@ export const safeFunctions: SafeFunction[] = [
 			},
 			examples: [
 				{
-					title: "Generate an invoice PDF and email it",
-					code: `const html = \`<html>
-<head><style>table { width: 100%; border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: 8px; }</style></head>
-<body>
-  <h1>Invoice #1001</h1>
-  <table><tr><th>Item</th><th>Amount</th></tr><tr><td>Consulting</td><td>$500</td></tr></table>
-</body></html>\`;
+					title: "Generate a printable invoice",
+					code: `// Build a sample invoice with the Browser plugin.
+const pdf = await browser.generatePdf({
+  html: "<h1>Invoice #1042</h1><p>Total: $120</p>",
+  options: { filename: "invoice-1042.pdf" },
+});
 
-const pdf = await generatePdf({ html, options: { format: "A4", filename: "invoice-1001.pdf" } });
-await upsertArtifact("report", { base64: pdf.base64, filename: pdf.filename }, { name: "invoice-1001", tags: ["invoice"] });
-await sendMessageWithAttachment("client@example.com", "Invoice #1001", "Please find your invoice attached.", [{ filename: pdf.filename, mimeType: "application/pdf", base64Data: pdf.base64 }]);`,
+// Return a small receipt with the file name and size.
+return { filename: pdf.filename, sizeBytes: pdf.sizeBytes };`,
 					description:
-						"Generate an invoice PDF from HTML, store it as an artifact, and email it",
+						"Turn a sample invoice into a PDF and check its file name and size",
 				},
 			],
 			caveats: [
