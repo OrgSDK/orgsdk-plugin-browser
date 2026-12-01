@@ -10,15 +10,22 @@ stays `private: true` to prevent publishing development files by accident.
 Install from this repository's lockfile:
 
 ```sh
+# Install the versions recorded in the lockfile.
 bun install --frozen-lockfile
+
+# Check the source, its types and its dependencies.
 bun run check
 bun run typecheck
 bun run test
 bun audit
+
+# Check the plugin version, then build the files users install.
 bun run version-guard
 bun run validate
 bun run package
 bun run build:npm
+
+# Run the packaged plugin and register it in a fresh test project.
 bun run test:executor
 bun run test:registration
 ```
@@ -30,6 +37,7 @@ uses a sibling platform/toolkit checkout, a Git dependency, or `bun link`. Node
 also require Chromium and system libraries matching their Playwright version:
 
 ```sh
+# Install the browser used by the plugin tests.
 bunx --no-install playwright install --with-deps chromium
 ```
 
@@ -72,6 +80,7 @@ need an authorised integration check.
 Retain the exact tested tarball with:
 
 ```sh
+# Save a copy of the tested package in the artifacts folder.
 NPM_TEST_ARTIFACT_DIR=artifacts bun run test:executor
 ```
 
@@ -146,7 +155,10 @@ Canonical scripts, patch, workflows and this guide live in
 copies and its own fixture, so no sibling repository is needed in CI:
 
 ```sh
+# Copy the shared build files into the sibling plugin checkouts.
 node scripts/sync-plugin-ci.mjs --root=..
+
+# Confirm that each copy matches the toolkit.
 node scripts/sync-plugin-ci.mjs --root=.. --check
 ```
 

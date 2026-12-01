@@ -35,22 +35,14 @@ plugin is enabled on an agent.
 ## Using it in a workflow
 
 ```typescript
-const pdf = await generatePdf({
-  html: `
-    <html>
-      <body style="font-family: sans-serif;">
-        <h1>Invoice #1042</h1>
-        <table>
-          <tr><td>Consulting</td><td>$1,200.00</td></tr>
-          <tr><td><strong>Total</strong></td><td><strong>$1,200.00</strong></td></tr>
-        </table>
-      </body>
-    </html>
-  `,
+// Turn a sample invoice into a printable PDF.
+const pdf = await browser.generatePdf({
+  html: "<h1>Invoice #1042</h1><p>Consulting: $120</p>",
+  options: { format: "A4", filename: "invoice-1042.pdf" },
 });
 
-// `pdf` is base64 bytes — attach to an email (gmail plugin) or store as an
-// artifact. Images must be embedded as data URIs; external URLs are not fetched.
+// Return the file name and size so you can check the result.
+return { filename: pdf.filename, sizeBytes: pdf.sizeBytes };
 ```
 
 ## Security model (v1.1.0)
